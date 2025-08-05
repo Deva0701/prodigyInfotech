@@ -1,0 +1,39 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class NumberGuessingGame {
+    public static void main(String[] args) {
+        // Create Random and Scanner objects
+        Random rand = new Random();
+        Scanner scanner = new Scanner(System.in);
+
+        // Generate a random number between 1 and 100
+        int randomNumber = rand.nextInt(100) + 1;
+        int guess = 0;
+        int attempts = 0;
+
+        System.out.println("Welcome to the Number Guessing Game!");
+        System.out.println("I have selected a number between 1 and 100.");
+        System.out.println("Try to guess it!");
+
+        // Loop until the user guesses the correct number
+        while (guess != randomNumber) {
+            System.out.print("Enter your guess: ");
+            guess = scanner.nextInt();
+            attempts++;
+
+            if (guess < randomNumber) {
+                System.out.println("Too low! Try again.");
+            } else if (guess > randomNumber) {
+                System.out.println("Too high! Try again.");
+            } else {
+                System.out.println("Congratulations! You guessed the number.");
+                System.out.println("It took you " + attempts + " attempts.");
+            }
+        }
+
+        // Close the scanner
+        scanner.close();
+    }
+}
+
